@@ -1,164 +1,819 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="مدرسة تمازيغت — تعلّم الأمازيغية حسب معايير IRCAM — دون إنترنت">
-<title>مدرسة تمازيغت — ⵜⵉⵏⵎⵍ ⵜⴰⵎⴰⵣⵉⵖⵜ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مدرسة تمازيغت | Tinml Tamazight</title>
 <style>
-*{box-sizing:border-box}
-:root{--bg:#f2f5f1;--card:#ffffff;--text:#182420;--muted:#5d6f63;--line:#e2e8e1;--green:#14532d;--green-2:#166534;--green-dark:#0b3d20;--gold:#b45309;--shadow:0 8px 24px rgba(20,83,45,.10)}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1811;--card:#17251c;--text:#edf4ee;--muted:#a7b8ab;--line:#2a3d2f;--shadow:0 8px 24px rgba(0,0,0,.35)}}
-:root[data-theme="light"]{--bg:#f2f5f1;--card:#ffffff;--text:#182420;--muted:#5d6f63;--line:#e2e8e1;--shadow:0 8px 24px rgba(20,83,45,.10)}
-:root[data-theme="dark"]{--bg:#0d1811;--card:#17251c;--text:#edf4ee;--muted:#a7b8ab;--line:#2a3d2f;--shadow:0 8px 24px rgba(0,0,0,.35)}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;padding-bottom:88px}
-a{color:inherit;text-decoration:none}
-.container{max-width:960px;margin:0 auto;padding:0 16px;width:100%}
-header.app-header{background:linear-gradient(135deg,#14532d,#0b3d20);color:#fff;padding:22px 0 26px}
-.header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:flex-start;gap:12px;min-width:0}
-.brand-mark{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff}
-.brand-mark svg{width:34px;height:34px}
-.app-header h1{margin:0;font-size:clamp(1.25rem,4.5vw,1.9rem);line-height:1.35;color:#fff}
-.app-header .subtitle{margin:6px 0 0;color:#d9ead d;color:#d9eadd;font-size:.98rem}
-.theme-toggle{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 12px;cursor:pointer;font:inherit;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
-.theme-toggle svg{width:18px;height:18px}
-main{padding:20px 0 8px}
-.welcome{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-top:-14px}
-.welcome h2{margin:0 0 4px;font-size:1.45rem}
-.welcome p{margin:0;color:var(--muted)}
-.welcome .welcome-stats{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#eaf4ec;color:#14532d;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 14px}
-:root[data-theme="dark"] .welcome .welcome-stats{background:#1e3a28;color:#cde8d2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .welcome .welcome-stats{background:#1e3a28;color:#cde8d2}}
-.welcome .welcome-stats span{white-space:nowrap}
-.btn{display:inline-block;margin-top:16px;background:#14532d;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700}
-.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 4px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 10px;text-align:center}
-.stat svg{width:26px;height:26px;color:#166534}
-.stat strong{display:block;font-size:1.35rem;line-height:1.2}
-.stat span{color:var(--muted);font-size:.88rem}
-.section-title{margin:26px 0 12px;font-size:1.25rem}
-.sections-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.section-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:flex;align-items:center;gap:12px;min-width:0}
-.section-icon{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.section-icon svg{width:28px;height:28px}
-.section-card h3{margin:0;font-size:1.05rem;line-height:1.4}
-.section-card p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
-.tint-green{background:#dcfce7;color:#14532d}.tint-amber{background:#fef3c7;color:#92400e}.tint-sky{background:#dbeafe;color:#1e40af}.tint-rose{background:#ffe4e6;color:#9f1239}.tint-violet{background:#ede9fe;color:#5b21b6}.tint-teal{background:#ccfbf1;color:#115e59}
-.lessons{display:flex;flex-direction:column;gap:14px}
-.lesson{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--accent,#166534);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:flex;align-items:center;gap:14px;min-width:0}
-.lesson-1{--accent:#166534}.lesson-2{--accent:#b45309}.lesson-3{--accent:#1d4ed8}.lesson-4{--accent:#be123c}.lesson-5{--accent:#6d28d9}
-.lesson-art{position:relative;flex:0 0 auto;width:78px;height:78px}
-.lesson-art .ring{position:absolute;inset:0;width:78px;height:78px;transform:rotate(-90deg)}
-.lesson-art .ring circle{fill:none;stroke-width:6}
-.lesson-art .ring .ring-bg{stroke:var(--line)}
-.lesson-art .ring .ring-fg{stroke:var(--accent,#166534);stroke-linecap:round}
-.lesson-icon{position:absolute;inset:9px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.lesson-icon svg{width:36px;height:36px}
-.lesson-main{flex:1 1 auto;min-width:0}
-.lesson-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lesson-top h3{margin:0;font-size:1.12rem;line-height:1.4}
-.ircam-badge{flex:0 0 auto;background:#14532d;color:#fff;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;letter-spacing:.04em}
-.lesson-meta{color:var(--muted);font-size:.9rem;margin-top:2px}
-.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
-.progress i{display:block;height:100%;background:var(--accent,#166534);border-radius:999px}
-.lesson-count{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.85rem;margin-top:6px;flex-wrap:wrap}
-.lesson-chevron{flex:0 0 auto;color:var(--muted)}
-.lesson-chevron svg{width:22px;height:22px}
-.letters-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
-.letters{font-size:1.5rem;line-height:2;letter-spacing:.08em;text-align:center;word-break:break-word}
-.simple-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
-.simple-card p{margin:0;color:var(--muted)}
-footer.site-footer{color:var(--muted);text-align:center;padding:18px 16px 8px;font-size:.9rem}
-nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
-.bottom-nav .nav-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;color:var(--muted);font-size:.82rem}
-.bottom-nav a svg{width:24px;height:24px}
-.bottom-nav a.active{color:#166534;font-weight:700}
-@media (max-width:480px){.lesson-art{width:66px;height:66px}.lesson-art .ring{width:66px;height:66px}.lesson-icon{inset:8px}.lesson-icon svg{width:30px;height:30px}.lesson{padding:12px;gap:10px}.welcome{padding:18px}.stat strong{font-size:1.15rem}}
+:root{
+  --green:#0a6e4f; --green-dark:#085c42; --green-light:#e7f4ee;
+  --bg:#f2f2f2; --card:#ffffff; --text:#1c1c1c; --muted:#6b7280;
+  --border:#e5e7eb; --accent:#b45309; --shadow:0 2px 10px rgba(0,0,0,.08);
+  --radius:18px;
+}
+[data-theme="dark"]{
+  --bg:#121212; --card:#1e1e1e; --text:#f1f1f1; --muted:#a3a3a3;
+  --border:#333333; --green-light:#14352a; --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:86px}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+img{max-width:100%}
+/* Header */
+header{background:var(--green);color:#fff;padding:14px 16px 16px;position:sticky;top:0;z-index:50}
+.header-row{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.gear{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex:none}
+.gear svg{width:24px;height:24px;stroke:#fff}
+.header-titles{flex:1;min-width:0;text-align:center}
+.header-titles h1{font-size:16px;line-height:1.3;font-weight:700}
+.header-titles p{font-size:11px;opacity:.92;margin-top:2px}
+.theme-mini{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:18px;flex:none}
+/* Layout */
+main{max-width:720px;margin:0 auto;padding:14px 14px 0}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+h2.sec{font-size:17px;margin:4px 2px 12px}
+.muted{color:var(--muted);font-size:13px}
+/* Welcome */
+.welcome h2{font-size:20px;margin-bottom:6px}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.7}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 6px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+/* Section grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sect{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 10px 16px;text-align:center;border:none;width:100%}
+.sect svg{width:44px;height:44px;margin-bottom:8px}
+.sect b{display:block;font-size:16px}
+.sect span{font-size:13px;color:var(--muted)}
+/* Lesson cards */
+.search-box{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:15px;margin-bottom:10px;text-align:right}
+.filter-row{display:flex;gap:8px;margin-bottom:12px}
+.chip{padding:8px 18px;border-radius:20px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:14px}
+.lesson-card{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:10px;border-right:6px solid var(--lc,#0a6e4f);width:100%;text-align:right;cursor:pointer}
+.lesson-card .circle{position:relative;width:64px;height:64px;flex:none}
+.lesson-card .circle svg.ring{transform:rotate(-90deg)}
+.lesson-card .circle .inner{position:absolute;inset:7px;border-radius:50%;background:var(--lc,#0a6e4f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;overflow:hidden}
+.lesson-card .circle .inner svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8}
+.lesson-info{flex:1;min-width:0}
+.lesson-info .tif{font-size:18px;font-weight:700}
+.lesson-info .ar{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;background:#fde68a;color:#92400e;font-size:11px;font-weight:700;border-radius:8px;padding:2px 8px;margin-top:4px}
+.progress{height:6px;background:var(--border);border-radius:3px;margin-top:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:3px}
+.lesson-count{font-size:12px;color:var(--muted);white-space:nowrap}
+/* Word cards */
+.word-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.word-photo{width:100%;height:180px;object-fit:cover;border-radius:12px;background:var(--green-light);display:block}
+.word-photo-fallback{width:100%;height:120px;border-radius:12px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--green);font-weight:700}
+.word-tif{font-size:26px;font-weight:700;text-align:center;margin-top:10px}
+.word-lat{text-align:center;color:var(--muted);font-size:15px;direction:ltr}
+.word-means{text-align:center;font-size:15px;line-height:1.9;margin-top:6px}
+.word-means b{color:var(--green)}
+.word-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:14px}
+.btn svg{width:18px;height:18px;vertical-align:-4px}
+.btn.ghost svg{stroke:var(--green)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.warn{background:#fff7ed;border-color:#f59e0b;color:#92400e}
+.btn.learned{background:#dcfce7;border-color:#16a34a;color:#166534}
+.btn:disabled{opacity:.5}
+.star-btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px;font-size:16px}
+.star-btn.on{color:#eab308;border-color:#eab308}
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+/* Quiz */
+.q-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.q-card h3{font-size:18px;margin-bottom:12px;line-height:1.6}
+.opt{display:block;width:100%;text-align:right;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:16px;margin-bottom:8px}
+.opt.correct{background:#dcfce7;border-color:#16a34a}
+.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.score-big{font-size:42px;color:var(--green);text-align:center;font-weight:700}
+/* Dictionary / entries */
+.entry{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:8px}
+.entry .et{font-size:19px;font-weight:700}
+.entry .el{color:var(--muted);direction:ltr;text-align:right;font-size:14px}
+.entry .eg{font-size:12px;color:var(--accent)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{padding:8px 14px;border-radius:18px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px}
+/* Chat */
+.chat-log{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-height:220px;margin-bottom:12px}
+.msg{padding:10px 12px;border-radius:12px;margin-bottom:8px;line-height:1.8;font-size:15px;max-width:92%}
+.msg.me{background:var(--green);color:#fff;margin-right:auto}
+.msg.bot{background:var(--green-light);color:var(--text)}
+.chat-row{display:flex;gap:8px}
+.chat-row input{flex:1;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:15px}
+/* Forms */
+.field{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:15px;margin-bottom:10px;text-align:right}
+.lang-row{display:flex;gap:8px}
+.lang-btn{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+.lang-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+select.field{appearance:auto}
+/* Onboarding */
+.overlay{position:fixed;inset:0;background:var(--green);color:#fff;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.onb{max-width:420px;width:100%;text-align:center}
+.onb h1{font-size:26px;margin-bottom:8px}
+.onb p{opacity:.95;line-height:1.9;font-size:16px}
+.onb .big{font-size:64px;margin:14px 0}
+.onb .big svg{width:72px;height:72px}
+.onb .dots{margin:18px 0}
+.onb .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);margin:0 4px}
+.onb .dot.on{background:#fff}
+.onb .btn{background:#fff;color:var(--green);border:none;font-weight:700;width:100%;padding:14px;font-size:17px}
+.onb .skip{background:none;border:none;color:#fff;opacity:.85;margin-top:12px;font-size:14px}
+.onb input{width:100%;padding:13px;border-radius:12px;border:none;font-size:16px;margin:14px 0 8px;text-align:center;color:#1c1c1c}
+.onb .lang-row .lang-btn{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.5);color:#fff}
+.onb .lang-row .lang-btn.active{background:#fff;color:var(--green)}
+/* Bottom nav */
+nav{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:50}
+nav button{flex:1;padding:10px 0 12px;background:none;border:none;color:var(--muted);font-size:12px}
+nav button svg{width:24px;height:24px;display:block;margin:0 auto 3px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button.active{color:var(--green);font-weight:700}
+.hidden{display:none!important}
+.center{text-align:center}
+.mt{margin-top:12px}
 </style>
 </head>
-<body id="top">
-<header class="app-header">
-<div class="container">
-<div class="header-row">
-<div class="brand">
-<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L40 42 L32 42 L24 20 L16 42 L8 42 Z"/><circle cx="24" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span>
-<div>
-<h1>مدرسة تمازيغت — ⵜⵉⵏⵎⵍ ⵜⴰⵎⴰⵣⵉⵖⵜ</h1>
-<p class="subtitle">تعلّم الأمازيغية حسب معايير IRCAM — دون إنترنت</p>
-</div>
-</div>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الداكن والفاتح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>الوضع الداكن</span></button>
-</div>
-</div>
+<body>
+<header>
+  <div class="header-row">
+    <button class="gear" id="gearBtn" aria-label="الإعدادات" title="الإعدادات">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="header-titles">
+      <h1>مدرسة تمازيغت — ⵜⵉⵏⵎⵍ ⵜⴰⵎⴰⵣⵉⵖⵜ</h1>
+      <p data-i18n="subtitle">تعلّم الأمازيغية حسب معايير IRCAM — دون إنترنت</p>
+    </div>
+    <button class="theme-mini" id="themeMini" aria-label="المظهر">◐</button>
+  </div>
 </header>
-<main class="container">
-<section class="welcome" aria-labelledby="welcomeTitle">
-<h2 id="welcomeTitle">أهلاً بك</h2>
-<p>واصل رحلتك في تعلّم الأمازيغية، خطوة بخطوة، من الحروف إلى الجمل.</p>
-<p class="welcome-stats"><span>108 دروس</span><span>•</span><span>1467 كلمة</span><span>•</span><span>المعجم الكامل 18,370 مدخلاً</span></p>
-<a class="btn" href="#lessons">متابعة التعلّم</a>
-</section>
-<section class="stats-row" aria-label="إحصاءات التعلّم">
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 4a6 6 0 0 1-12 0C6 7 12 6 12 2z"/></svg><strong>7</strong><span>أيام متتالية</span></div>
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg><strong>250</strong><span>XP</span></div>
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><strong>42</strong><span>كلمات متعلّمة</span></div>
-</section>
-<h2 class="section-title">أقسام التعلّم</h2>
-<section class="sections-grid" aria-label="أقسام التعلّم">
-<a class="section-card" href="#lessons"><span class="section-icon tint-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><h3>الدروس</h3><p>108 دروس</p></span></a>
-<a class="section-card" href="#lessons"><span class="section-icon tint-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg></span><span><h3>المفردات</h3><p>1467 كلمة</p></span></a>
-<a class="section-card" href="#lessons"><span class="section-icon tint-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><h3>القواعد</h3><p>24 قاعدة</p></span></a>
-<a class="section-card" href="#lessons"><span class="section-icon tint-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 11h8M8 14h5"/></svg></span><span><h3>المحادثة</h3><p>تدرّب على الحوار</p></span></a>
-<a class="section-card" href="#lessons"><span class="section-icon tint-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2c0 3-2 6-4.5 7"/><path d="M6 8.5c1 2.5 3 4.5 5.5 5"/><path d="M13 21l4-9 4 9M14.5 17.5h5"/></svg></span><span><h3>الترجمة</h3><p>ترجمة فورية</p></span></a>
-<a class="section-card" href="#lessons"><span class="section-icon tint-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-6.3-8.6"/></svg></span><span><h3>الاختبارات</h3><p>اختبر نفسك</p></span></a>
-</section>
-<h2 class="section-title" id="lessons">الدروس</h2>
-<section class="lessons" aria-label="قائمة الدروس">
-<article class="lesson lesson-1">
-<div class="lesson-art" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="207.4"/></svg><span class="lesson-icon tint-green"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8 L38 40 L30 40 L24 22 L18 40 L10 40 Z"/><path d="M18 32h12"/></svg></span></div>
-<div class="lesson-main"><div class="lesson-top"><h3>ⵉⵙⴽⴽⵉⵍⵏ ⵏ ⵜⵉⴼⵉⵏⴰⵖ</h3><span class="ircam-badge">IRCAM</span></div><div class="lesson-meta">حروف تيفيناغ • الدرس 1</div><div class="progress" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="تقدّم درس حروف تيفيناغ"><i style="width:25%"></i></div><div class="lesson-count"><span>25% مكتمل</span><span>33 حرفًا</span></div></div>
-<span class="lesson-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-</article>
-<article class="lesson lesson-2">
-<div class="lesson-art" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><span class="lesson-icon tint-amber"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H20l-7 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M12 18h16M12 23h10"/></svg></span></div>
-<div class="lesson-main"><div class="lesson-top"><h3>ⴰⵣⵓⵍ ⴷ ⵓⵎⵢⴰⵙⵙⴰⵏ</h3><span class="ircam-badge">IRCAM</span></div><div class="lesson-meta">التحية والتعارف • الدرس 2</div><div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="تقدّم درس التحية والتعارف"><i style="width:0%"></i></div><div class="lesson-count"><span>0% مكتمل</span><span>18 عبارة</span></div></div>
-<span class="lesson-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-</article>
-<article class="lesson lesson-3">
-<div class="lesson-art" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="165.9"/></svg><span class="lesson-icon tint-sky"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h6M13 16v16M22 16h6v16h-6M22 24h6"/><path d="M34 16h6v16h-6z"/></svg></span></div>
-<div class="lesson-main"><div class="lesson-top"><h3>ⵉⵎⴹⴰⵏⵏ</h3><span class="ircam-badge">IRCAM</span></div><div class="lesson-meta">الأرقام • الدرس 3</div><div class="progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="تقدّم درس الأرقام"><i style="width:40%"></i></div><div class="lesson-count"><span>40% مكتمل</span><span>20 رقمًا</span></div></div>
-<span class="lesson-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-</article>
-<article class="lesson lesson-4">
-<div class="lesson-art" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="235"/></svg><span class="lesson-icon tint-rose"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20a4 4 0 0 1 4 4v28l-6-4-6 4-6-4-6 4V10a4 4 0 0 1 4-4z"/><path d="M16 14h16M16 20h16M16 26h10"/></svg></span></div>
-<div class="lesson-main"><div class="lesson-top"><h3>ⵉⵡⴰⵍⵉⵡⵏ ⵏ ⴽⵓ ⴰⵙⵙ</h3><span class="ircam-badge">IRCAM</span></div><div class="lesson-meta">الكلمات اليومية • الدرس 4</div><div class="progress" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="تقدّم درس الكلمات اليومية"><i style="width:15%"></i></div><div class="lesson-count"><span>15% مكتمل</span><span>24 كلمة</span></div></div>
-<span class="lesson-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-</article>
-<article class="lesson lesson-5">
-<div class="lesson-art" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><span class="lesson-icon tint-violet"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H22l-8 7v-7H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M10 17h20M10 22h14"/></svg></span></div>
-<div class="lesson-main"><div class="lesson-top"><h3>ⵜⵉⵡⵉⵏⴰⵙ ⵉⵙⵀⵍⵏ</h3><span class="ircam-badge">IRCAM</span></div><div class="lesson-meta">جمل بسيطة • الدرس 5</div><div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="تقدّم درس جمل بسيطة"><i style="width:0%"></i></div><div class="lesson-count"><span>0% مكتمل</span><span>16 جملة</span></div></div>
-<span class="lesson-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-</article>
-</section>
-<h2 class="section-title" id="tifinagh">حروف تيفيناغ</h2>
-<section class="letters-card" aria-label="حروف تيفيناغ"><p class="letters">ⴰ ⴱ ⴳ ⴷ ⴻ ⴼ ⴽ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ</p></section>
-<h2 class="section-title" id="favorites">المفضلة</h2>
-<section class="simple-card"><p>لا توجد دروس مفضلة بعد — اضغط على أي درس لبدء التعلّم وإضافته إلى مفضلتك.</p></section>
-<h2 class="section-title" id="account">حسابي</h2>
-<section class="simple-card"><p>متعلّم في مدرسة تمازيغت — 7 أيام متتالية • 250 XP • 42 كلمة متعلّمة.</p></section>
+<main id="app">
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-lessons"></section>
+  <section class="view" id="view-lesson"></section>
+  <section class="view" id="view-vocab"></section>
+  <section class="view" id="view-grammar"></section>
+  <section class="view" id="view-chat"></section>
+  <section class="view" id="view-tests"></section>
+  <section class="view" id="view-translate"></section>
+  <section class="view" id="view-dict"></section>
+  <section class="view" id="view-fav"></section>
+  <section class="view" id="view-profile"></section>
 </main>
-<footer class="site-footer"><p>مدرسة تمازيغت — ⵜⵉⵏⵎⵍ ⵜⴰⵎⴰⵣⵉⵖⵜ — تعلّم الأمازيغية حسب معايير IRCAM — دون إنترنت</p></footer>
-<nav class="bottom-nav" aria-label="التنقل الرئيسي"><div class="nav-inner">
-<a class="active" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</a>
-<a href="#lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>الدروس</a>
-<a href="#favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5l-7.5-7.3A5 5 0 0 1 12 6.5a5 5 0 0 1 7.5 6.7z"/></svg>المفضلة</a>
-<a href="#account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>حسابي</a>
-</div></nav>
+<nav id="bottomNav">
+  <button data-nav="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span data-i18n="nav_home">الرئيسية</span></button>
+  <button data-nav="lessons"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-i18n="nav_lessons">الدروس</span></button>
+  <button data-nav="fav"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span data-i18n="nav_fav">المفضلة</span></button>
+  <button data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-i18n="nav_profile">حسابي</span></button>
+</nav>
+<div class="overlay hidden" id="onboarding"></div>
 <script>
-(function(){var root=document.documentElement;var btn=document.getElementById('themeToggle');var label=btn.querySelector('span');function apply(theme){root.setAttribute('data-theme',theme);label.textContent=theme==='dark'?'الوضع الفاتح':'الوضع الداكن';}var saved=null;try{saved=localStorage.getItem('tinml-theme');}catch(e){}if(saved==='dark'||saved==='light'){apply(saved);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){label.textContent='الوضع الفاتح';}btn.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='dark'?'light':'dark';if(!root.getAttribute('data-theme')){next=window.matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark';}apply(next);try{localStorage.setItem('tinml-theme',next);}catch(e){}});var links=document.querySelectorAll('.bottom-nav a');links.forEach(function(a){a.addEventListener('click',function(){links.forEach(function(x){x.classList.remove('active');});a.classList.add('active');});});})();
+/* ============ i18n ============ */
+const I18N = {
+  ar: {subtitle:"تعلّم الأمازيغية حسب معايير IRCAM — دون إنترنت",nav_home:"الرئيسية",nav_lessons:"الدروس",nav_fav:"المفضلة",nav_profile:"حسابي",welcome:"أهلاً بك",welcome_sub:"108 دروس • 1467 كلمة • المعجم الكامل 18,370 مدخلاً — كل شيء يعمل دون إنترنت.",streak:"أيام متتالية",xp:"XP",learned_words:"كلمات متعلّمة",lessons:"الدروس",vocab:"المفردات",grammar:"القواعد",chat:"المحادثة",translate:"الترجمة",tests:"الاختبارات",dictionary:"المعجم",search:"ابحث...",all:"الكل",words:"كلمة",lesson:"درس",quiz:"الاختبار",listen_real:"صوت حقيقي",listen_auto:"صوت آلي مؤقت",learned_btn:"تعلّمتها",learned_done:"تم تعلّمها",fav:"المفضلة",no_fav:"لا توجد كلمات مفضلة بعد — اضغط على النجمة في أي كلمة لحفظها هنا.",profile:"حسابي",language:"اللغة",appearance:"المظهر",dark:"داكن",light:"فاتح",about_app:"تعريف بالتطبيق",about_text:"مدرسة تمازيغت: تطبيق لتعليم اللغة الأمازيغية حسب معايير المعهد الملكي للثقافة الأمازيغية (IRCAM). فيه 108 دروس، و1467 كلمة، والمعجم الكامل DGLAi (18,370 مدخلاً)، ويعمل كاملاً دون إنترنت.",dev_by:"برمجة التطبيق: محمد بالحوس",follow_fb:"تابعه في فيس بوك",save:"حفظ",your_name:"اسمك",tour1t:"الدروس",tour1:"108 دروس من معجم IRCAM، كل كلمة بصورتها ونطقها.",tour2t:"المعجم الكامل",tour2:"18,370 كلمة من قاموس DGLAi الرسمي، ابحث بأي لغة.",tour3t:"بدون إنترنت",tour3:"كل شيء يعمل دون إنترنت: الدروس والصور والمعجم.",start:"ابدأ الآن",skip:"تخطٍّ",next:"التالي",signin_title:"مدرسة تمازيغت",signin_sub:"تعلّم الأمازيغية حسب معايير IRCAM",ask:"اكتب سؤالك أو كلمة...",send:"إرسال",not_in_dict:"هذه الكلمة غير موجودة في المعجم.",type_word:"اكتب كلمة للترجمة",translate_btn:"ترجّم",dir:"الاتجاه",en_note:"الترجمة إلى الإنجليزية ومنها تتم عبر كلمات الدروس الـ1467 فقط، لأن قاموس DGLAi يحمل العربية والفرنسية فقط.",word_by_word:"الجمل الطويلة تُترجم كلمة كلمة.",suggested:"كلمات مقترحة للبدء",show_more:"عرض المزيد",results:"نتيجة",score:"النتيجة",retry:"إعادة الاختبار",mixed:"اختبار عام مختلط",per_lesson:"اختبار لكل درس",choose_lesson:"اختر درساً",correct:"صحيح",wrong:"خطأ",question:"سؤال",of:"من",meaning_q:"ما معنى هذه الكلمة؟",tifinagh_q:"ما الكلمة الصحيحة بتيفيناغ لهذا المعنى؟",search_vocab:"ابحث في المفردات...",filter_lesson:"كل الدروس",no_results:"لا توجد نتائج.",loading:"جارٍ التحميل...",dict_note:"ابحث في التيفيناغ واللاتيني والعربية والفرنسية معاً."},
+  fr: {subtitle:"Apprendre le tamazight selon les normes de l'IRCAM — hors ligne",nav_home:"Accueil",nav_lessons:"Leçons",nav_fav:"Favoris",nav_profile:"Mon compte",welcome:"Bienvenue",welcome_sub:"108 leçons • 1467 mots • Dictionnaire complet de 18 370 entrées — tout fonctionne hors ligne.",streak:"Jours de suite",xp:"XP",learned_words:"Mots appris",lessons:"Leçons",vocab:"Vocabulaire",grammar:"Grammaire",chat:"Conversation",translate:"Traduction",tests:"Tests",dictionary:"Dictionnaire",search:"Rechercher...",all:"Tout",words:"mot(s)",lesson:"Leçon",quiz:"Quiz",listen_real:"Vraie voix",listen_auto:"Voix auto temporaire",learned_btn:"Appris",learned_done:"Appris",fav:"Favoris",no_fav:"Aucun mot favori — touchez l'étoile d'un mot pour le garder ici.",profile:"Mon compte",language:"Langue",appearance:"Apparence",dark:"Sombre",light:"Clair",about_app:"À propos de l'application",about_text:"Tinml Tamazight : application pour apprendre le tamazight selon les normes de l'IRCAM. 108 leçons, 1467 mots, le dictionnaire complet DGLAi (18 370 entrées), tout hors ligne.",dev_by:"Développé par : Mohamed Belhouss",follow_fb:"Suivez-le sur Facebook",save:"Enregistrer",your_name:"Votre nom",tour1t:"Leçons",tour1:"108 leçons du dictionnaire IRCAM, chaque mot avec son image et sa prononciation.",tour2t:"Dictionnaire complet",tour2:"18 370 mots du dictionnaire officiel DGLAi, recherche dans toutes les langues.",tour3t:"Hors ligne",tour3:"Tout fonctionne sans internet : leçons, images et dictionnaire.",start:"Commencer",skip:"Passer",next:"Suivant",signin_title:"Tinml Tamazight",signin_sub:"Apprendre le tamazight selon l'IRCAM",ask:"Écrivez une question ou un mot...",send:"Envoyer",not_in_dict:"Ce mot n'existe pas dans le dictionnaire.",type_word:"Écrivez un mot à traduire",translate_btn:"Traduire",dir:"Direction",en_note:"La traduction vers et depuis l'anglais passe uniquement par les 1467 mots des leçons, car le DGLAi ne contient que l'arabe et le français.",word_by_word:"Les longues phrases sont traduites mot à mot.",suggested:"Mots suggérés",show_more:"Afficher plus",results:"résultat(s)",score:"Score",retry:"Recommencer",mixed:"Test général mixte",per_lesson:"Test par leçon",choose_lesson:"Choisissez une leçon",correct:"Correct",wrong:"Faux",question:"Question",of:"sur",meaning_q:"Que signifie ce mot ?",tifinagh_q:"Quel est le mot correct en tifinaghe pour ce sens ?",search_vocab:"Rechercher dans le vocabulaire...",filter_lesson:"Toutes les leçons",no_results:"Aucun résultat.",loading:"Chargement...",dict_note:"Recherchez en tifinaghe, latin, arabe et français."},
+  en: {subtitle:"Learn Tamazight to IRCAM standards — offline",nav_home:"Home",nav_lessons:"Lessons",nav_fav:"Favourites",nav_profile:"My account",welcome:"Welcome",welcome_sub:"108 lessons • 1467 words • Complete dictionary of 18,370 entries — everything works offline.",streak:"Day streak",xp:"XP",learned_words:"Words learned",lessons:"Lessons",vocab:"Vocabulary",grammar:"Grammar",chat:"Conversation",translate:"Translation",tests:"Tests",dictionary:"Dictionary",search:"Search...",all:"All",words:"word(s)",lesson:"Lesson",quiz:"Quiz",listen_real:"Real voice",listen_auto:"Temporary auto voice",learned_btn:"Learned it",learned_done:"Learned",fav:"Favourites",no_fav:"No favourite words yet — tap the star on any word to save it here.",profile:"My account",language:"Language",appearance:"Appearance",dark:"Dark",light:"Light",about_app:"About the app",about_text:"Tinml Tamazight: an app to learn Tamazight to the standards of the Royal Institute of Amazigh Culture (IRCAM). 108 lessons, 1467 words, the complete DGLAi dictionary (18,370 entries), all offline.",dev_by:"Developed by: Mohamed Belhouss",follow_fb:"Follow him on Facebook",save:"Save",your_name:"Your name",tour1t:"Lessons",tour1:"108 lessons from the IRCAM dictionary, every word with its picture and pronunciation.",tour2t:"Complete dictionary",tour2:"18,370 words from the official DGLAi dictionary, search in any language.",tour3t:"Offline",tour3:"Everything works without internet: lessons, pictures and dictionary.",start:"Start now",skip:"Skip",next:"Next",signin_title:"Tinml Tamazight",signin_sub:"Learn Tamazight to IRCAM standards",ask:"Write a question or a word...",send:"Send",not_in_dict:"This word is not in the dictionary.",type_word:"Write a word to translate",translate_btn:"Translate",dir:"Direction",en_note:"Translation to and from English goes through the 1467 lesson words only, because DGLAi carries Arabic and French only.",word_by_word:"Long sentences are translated word by word.",suggested:"Suggested words",show_more:"Show more",results:"result(s)",score:"Score",retry:"Try again",mixed:"Mixed general test",per_lesson:"Test per lesson",choose_lesson:"Choose a lesson",correct:"Correct",wrong:"Wrong",question:"Question",of:"of",meaning_q:"What does this word mean?",tifinagh_q:"What is the correct Tifinagh word for this meaning?",search_vocab:"Search the vocabulary...",filter_lesson:"All lessons",no_results:"No results.",loading:"Loading...",dict_note:"Search in Tifinagh, Latin, Arabic and French together."}
+};
+let lang = localStorage.getItem('tinml_lang') || 'ar';
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.ar[k] || k;
+function applyI18n(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang==='ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+}
+
+/* ============ State ============ */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('tinml_'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('tinml_'+k, JSON.stringify(v)); }
+};
+let learned = new Set(store.get('learned', []));
+let favs = new Set(store.get('favs', []));
+let xp = store.get('xp', 0);
+function saveProgress(){ store.set('learned', [...learned]); store.set('favs', [...favs]); store.set('xp', xp); }
+function touchStreak(){
+  const today = new Date().toDateString();
+  const last = store.get('lastVisit', null);
+  let streak = store.get('streak', 0);
+  if(last === today) return streak;
+  const y = new Date(Date.now()-86400000).toDateString();
+  streak = (last === y) ? streak+1 : 1;
+  store.set('streak', streak); store.set('lastVisit', today);
+  return streak;
+}
+let streak = touchStreak();
+
+/* ============ Data ============ */
+let LESSONS = null, GRAMMAR = null, PHOTOS = null, DICT = null, DICT_IDX = null;
+const PALETTE = ['#0a6e4f','#b45309','#7c3aed','#0284c7','#be185d','#0f766e','#a16207','#1d4ed8','#9d174d','#15803d','#b91c1c','#6d28d9'];
+function colorFor(s){ return s.color || PALETTE[(s.id-1) % PALETTE.length]; }
+function totalWords(){ return LESSONS ? LESSONS.sections.reduce((a,s)=>a+s.words.length,0) : 0; }
+function lessonProgress(sec){
+  if(!sec.words.length) return 0;
+  const n = sec.words.filter(w=>learned.has(w.id)).length;
+  return Math.round(n/sec.words.length*100);
+}
+async function loadLessons(){
+  if(LESSONS) return LESSONS;
+  const r = await fetch('lessons.json'); LESSONS = await r.json(); return LESSONS;
+}
+async function loadPhotos(){
+  if(PHOTOS) return PHOTOS;
+  const r = await fetch('photos.json'); PHOTOS = await r.json(); return PHOTOS;
+}
+async function loadGrammar(){
+  if(GRAMMAR) return GRAMMAR;
+  const r = await fetch('grammar.json'); GRAMMAR = await r.json(); return GRAMMAR;
+}
+async function loadDict(){
+  if(DICT) return DICT;
+  const r = await fetch('dictionary.json'); DICT = await r.json();
+  DICT_IDX = [];
+  for(const g of DICT.letters){
+    for(const e of g.entries){
+      DICT_IDX.push({id:e.id, t:e.tifinagh||'', l:(e.latin||'').toLowerCase(), a:e.arabic||'', f:(e.french||'').toLowerCase(), g:e.grammar||''});
+    }
+  }
+  return DICT;
+}
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function debounce(fn, ms){ let h; return (...a)=>{ clearTimeout(h); h=setTimeout(()=>fn(...a), ms); }; }
+function svgIcon(name){
+  const P = {
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    abc:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3l1.5-3L10 12v3M7 13h3M13 15v-6h3M13 12h3"/>',
+    pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+    chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    swap:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    quiz:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+    speaker:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
+    dict:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#0a6e4f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(P[name]||P.book)+'</svg>';
+}
+function ringSVG(pct, color){
+  const r=26, c=2*Math.PI*r, off=c*(1-pct/100);
+  return '<svg class="ring" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#e5e7eb" stroke-width="5"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>';
+}
+function playAudio(w){
+  if(w.audio_url){
+    const a = new Audio(w.audio_url); a.play().catch(()=>{});
+  } else if('speechSynthesis' in window){
+    const u = new SpeechSynthesisUtterance(w.latin || w.tifinagh);
+    u.lang = 'ar-MA'; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  }
+}
+function wordPhotoHTML(w){
+  const p = PHOTOS && PHOTOS[w.id];
+  if(p && p.source_url){
+    return '<img class="word-photo" loading="lazy" src="'+esc(p.source_url)+'" alt="'+esc(w.arabic||w.tifinagh)+'" onerror="this.outerHTML=\'<div class=&quot;word-photo-fallback&quot;>'+esc(w.tifinagh||'')+'</div>\'">';
+  }
+  return '<div class="word-photo-fallback">'+esc(w.tifinagh||'')+'</div>';
+}
+function wordMeansHTML(w){
+  const parts = [];
+  if(w.arabic) parts.push('<b>'+esc(w.arabic)+'</b>');
+  if(w.french) parts.push(esc(w.french));
+  if(w.english) parts.push(esc(w.english));
+  return parts.join(' • ');
+}
+function wordCardHTML(w, secId){
+  const isL = learned.has(w.id), isF = favs.has(w.id);
+  return '<div class="word-card" data-wid="'+esc(w.id)+'">'
+    + wordPhotoHTML(w)
+    + '<div class="word-tif">'+esc(w.tifinagh)+'</div>'
+    + '<div class="word-lat">'+esc(w.latin||'')+'</div>'
+    + '<div class="word-means">'+wordMeansHTML(w)+'</div>'
+    + '<div class="word-actions">'
+    + '<button class="btn" onclick="playAudioById(\''+esc(w.id)+'\', '+secId+')">'+svgIcon('speaker').replace('stroke="#0a6e4f"','stroke="#fff"')+' '+(w.audio_url?t('listen_real'):t('listen_auto'))+'</button>'
+    + '<button class="btn '+(isL?'learned':'ghost')+'" onclick="toggleLearned(\''+esc(w.id)+'\')">'+(isL?'✓ '+t('learned_done'):t('learned_btn')+' (+2 XP)')+'</button>'
+    + '<button class="star-btn '+(isF?'on':'')+'" onclick="toggleFav(\''+esc(w.id)+'\')" aria-label="favorite">'+(isF?'★':'☆')+'</button>'
+    + '</div></div>';
+}
+function findWord(id){
+  for(const s of LESSONS.sections){ const w = s.words.find(x=>x.id===id); if(w) return {w, sec:s}; }
+  return null;
+}
+window.playAudioById = function(id, secId){
+  const f = findWord(id); if(f) playAudio(f.w);
+};
+window.toggleLearned = function(id){
+  if(learned.has(id)){ learned.delete(id); xp = Math.max(0, xp-2); }
+  else { learned.add(id); xp += 2; }
+  saveProgress(); refreshCurrent();
+};
+window.toggleFav = function(id){
+  if(favs.has(id)) favs.delete(id); else favs.add(id);
+  saveProgress(); refreshCurrent();
+};
+
+/* ============ Router ============ */
+let currentView = 'home';
+let currentLessonId = null;
+function show(view){
+  currentView = view;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el = document.getElementById('view-'+view);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('#bottomNav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.nav===view || (view==='lesson'&&b.dataset.nav==='lessons') || (['vocab','grammar','chat','tests','translate','dict'].includes(view)&&b.dataset.nav==='home'));
+  });
+  window.scrollTo(0,0);
+}
+function refreshCurrent(){
+  if(currentView==='home') renderHome();
+  else if(currentView==='lessons') renderLessons();
+  else if(currentView==='lesson' && currentLessonId) renderLesson(currentLessonId);
+  else if(currentView==='vocab') renderVocab();
+  else if(currentView==='fav') renderFav();
+  else if(currentView==='profile') renderProfile();
+}
+document.querySelectorAll('#bottomNav button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const v = b.dataset.nav;
+    if(v==='home') renderHome();
+    else if(v==='lessons') renderLessons();
+    else if(v==='fav') renderFav();
+    else if(v==='profile') renderProfile();
+    show(v);
+  });
+});
+document.getElementById('gearBtn').addEventListener('click', ()=>{ renderProfile(); show('profile'); });
+document.getElementById('themeMini').addEventListener('click', toggleTheme);
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = cur;
+  store.set('theme', cur);
+}
+
+/* ============ Home ============ */
+function renderHome(){
+  const user = store.get('user', {});
+  const name = user.name ? ' ' + esc(user.name) : '';
+  const el = document.getElementById('view-home');
+  el.innerHTML =
+    '<div class="card welcome"><h2>'+t('welcome')+name+' 👋</h2><p>'+t('welcome_sub')+'</p></div>'
+    + '<div class="stats-row">'
+    + '<div class="stat"><b>'+streak+'</b><span>'+t('streak')+'</span></div>'
+    + '<div class="stat"><b>'+xp+'</b><span>'+t('xp')+'</span></div>'
+    + '<div class="stat"><b>'+learned.size+'</b><span>'+t('learned_words')+'</span></div>'
+    + '</div>'
+    + '<div class="grid2">'
+    + '<button class="sect" onclick="renderLessons();show(\'lessons\')">'+svgIcon('book')+'<b>'+t('lessons')+'</b><span>108</span></button>'
+    + '<button class="sect" onclick="renderVocab();show(\'vocab\')">'+svgIcon('abc')+'<b>'+t('vocab')+'</b><span>1467</span></button>'
+    + '<button class="sect" onclick="renderGrammar();show(\'grammar\')">'+svgIcon('pen')+'<b>'+t('grammar')+'</b><span>24</span></button>'
+    + '<button class="sect" onclick="renderChat();show(\'chat\')">'+svgIcon('chat')+'<b>'+t('chat')+'</b><span></span></button>'
+    + '<button class="sect" onclick="renderTranslate();show(\'translate\')">'+svgIcon('swap')+'<b>'+t('translate')+'</b><span></span></button>'
+    + '<button class="sect" onclick="renderTests();show(\'tests\')">'+svgIcon('quiz')+'<b>'+t('tests')+'</b><span></span></button>'
+    + '</div>'
+    + '<div class="card mt"><button class="btn ghost" style="width:100%" onclick="renderDict();show(\'dict\')">'+svgIcon('dict')+' '+t('dictionary')+' — 18,370</button></div>';
+  show('home');
+}
+
+/* ============ Lessons list ============ */
+let lessonQuery = '';
+function renderLessons(){
+  const el = document.getElementById('view-lessons');
+  el.innerHTML = '<h2 class="sec">'+t('lessons')+' — 108</h2>'
+    + '<input class="search-box" id="lessonSearch" placeholder="'+t('search')+'" value="'+esc(lessonQuery)+'">'
+    + '<div class="filter-row"><button class="chip">'+t('all')+'</button></div>'
+    + '<div id="lessonList"></div>';
+  const inp = document.getElementById('lessonSearch');
+  inp.addEventListener('input', debounce(()=>{ lessonQuery = inp.value; drawLessonList(); }, 250));
+  drawLessonList();
+  show('lessons');
+}
+function drawLessonList(){
+  const q = lessonQuery.trim().toLowerCase();
+  const list = document.getElementById('lessonList');
+  if(!list) return;
+  const secs = LESSONS.sections.filter(s=>{
+    if(!q) return true;
+    return (s.title_ar||'').includes(lessonQuery.trim()) || (s.title_tifinagh||'').includes(lessonQuery.trim())
+      || (s.title_latin||'').toLowerCase().includes(q) || (s.title_fr||'').toLowerCase().includes(q)
+      || (s.title_en||'').toLowerCase().includes(q);
+  });
+  if(!secs.length){ list.innerHTML = '<p class="muted center">'+t('no_results')+'</p>'; return; }
+  list.innerHTML = secs.map(s=>{
+    const c = colorFor(s), p = lessonProgress(s);
+    const glyph = (s.icon==='letters') ? svgIcon('abc').replace('stroke="#0a6e4f"','stroke="#fff"') : (s.icon==='numbers') ? '<span style="font-size:26px">123</span>' : esc((s.title_tifinagh||'').charAt(0));
+    return '<button class="lesson-card" style="--lc:'+c+'" onclick="openLesson('+s.id+')">'
+      + '<span class="circle">'+ringSVG(p, c)+'<span class="inner" style="background:'+c+'">'+glyph+'</span></span>'
+      + '<span class="lesson-info"><span class="tif">'+esc(s.title_tifinagh||s.title_ar)+'</span><br><span class="ar">'+esc(s.title_ar)+'</span><br><span class="badge">IRCAM</span>'
+      + '<span class="progress"><i style="width:'+p+'%"></i></span></span>'
+      + '<span class="lesson-count">'+s.words.length+' '+t('words')+'<br>'+p+'%</span>'
+      + '</button>';
+  }).join('');
+}
+window.openLesson = function(id){ renderLesson(id); show('lesson'); };
+
+/* ============ Lesson player + quiz ============ */
+let lessonTab = 'words';
+function renderLesson(id){
+  currentLessonId = id;
+  const sec = LESSONS.sections.find(s=>s.id===id);
+  if(!sec) return;
+  const el = document.getElementById('view-lesson');
+  const p = lessonProgress(sec);
+  let body = '';
+  if(lessonTab==='words'){
+    body = sec.words.map(w=>wordCardHTML(w, sec.id)).join('');
+  } else {
+    body = '<div id="quizBox"></div>';
+  }
+  el.innerHTML = '<h2 class="sec">'+esc(sec.title_ar)+' — '+esc(sec.title_tifinagh||'')+'</h2>'
+    + '<div class="card"><div class="muted">'+sec.words.length+' '+t('words')+' • '+p+'% • <span class="badge">IRCAM</span></div>'
+    + '<div class="progress"><i style="width:'+p+'%"></i></div></div>'
+    + '<div class="tabs"><button class="tab '+(lessonTab==='words'?'active':'')+'" onclick="setLessonTab(\'words\')">'+t('vocab')+'</button>'
+    + '<button class="tab '+(lessonTab==='quiz'?'active':'')+'" onclick="setLessonTab(\'quiz\')">'+t('quiz')+'</button></div>'
+    + body;
+  if(lessonTab==='quiz') startQuiz(sec.words, document.getElementById('quizBox'));
+  show('lesson');
+}
+window.setLessonTab = function(tab){ lessonTab = tab; renderLesson(currentLessonId); };
+
+function buildQuestions(words, n){
+  const pool = words.slice();
+  const qs = [];
+  const shuffled = pool.sort(()=>Math.random()-0.5).slice(0, Math.min(n, pool.length));
+  shuffled.forEach((w,i)=>{
+    const type = i%2===0 ? 'meaning' : 'tifinagh';
+    const others = pool.filter(x=>x.id!==w.id).sort(()=>Math.random()-0.5).slice(0,3);
+    if(type==='meaning'){
+      const opts = [w, ...others].sort(()=>Math.random()-0.5);
+      qs.push({type, q:w.tifinagh, answer:w.id, opts:opts.map(o=>({id:o.id, label:o.arabic||o.french||o.latin}))});
+    } else {
+      const opts = [w, ...others].sort(()=>Math.random()-0.5);
+      qs.push({type, q:w.arabic||w.french||w.latin, answer:w.id, opts:opts.map(o=>({id:o.id, label:o.tifinagh}))});
+    }
+  });
+  return qs;
+}
+function startQuiz(words, box){
+  if(!box) return;
+  if(words.length < 2){ box.innerHTML = '<p class="muted center">'+t('no_results')+'</p>'; return; }
+  const qs = buildQuestions(words, 10);
+  let qi = 0, score = 0;
+  function draw(){
+    if(qi >= qs.length){
+      box.innerHTML = '<div class="q-card"><div class="score-big">'+score+' / '+qs.length+'</div><p class="center">'+t('score')+'</p>'
+        + '<button class="btn" style="width:100%" onclick="setLessonTab(\'quiz\')">'+t('retry')+'</button></div>';
+      return;
+    }
+    const q = qs[qi];
+    box.innerHTML = '<div class="q-card"><h3>'+t('question')+' '+(qi+1)+' '+t('of')+' '+qs.length+'<br>'
+      + (q.type==='meaning' ? t('meaning_q')+'<br><span style="font-size:26px">'+esc(q.q)+'</span>' : t('tifinagh_q')+'<br><span style="font-size:20px">'+esc(q.q)+'</span>')
+      + '</h3>'
+      + q.opts.map(o=>'<button class="opt" data-id="'+esc(o.id)+'">'+esc(o.label)+'</button>').join('')
+      + '</div>';
+    box.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const ok = btn.dataset.id === q.answer;
+        if(ok) score++;
+        box.querySelectorAll('.opt').forEach(b=>{
+          if(b.dataset.id===q.answer) b.classList.add('correct');
+          else if(b===btn) b.classList.add('wrong');
+          b.disabled = true;
+        });
+        setTimeout(()=>{ qi++; draw(); }, 900);
+      });
+    });
+  }
+  draw();
+}
+
+/* ============ Vocabulary ============ */
+let vocabQuery = '', vocabLesson = 'all', vocabShown = 100;
+function renderVocab(){
+  const el = document.getElementById('view-vocab');
+  el.innerHTML = '<h2 class="sec">'+t('vocab')+' — 1467</h2>'
+    + '<input class="search-box" id="vocabSearch" placeholder="'+t('search_vocab')+'" value="'+esc(vocabQuery)+'">'
+    + '<select class="field" id="vocabFilter"><option value="all">'+t('filter_lesson')+'</option>'
+    + LESSONS.sections.map(s=>'<option value="'+s.id+'"'+(String(s.id)===vocabLesson?' selected':'')+'>'+esc(s.title_ar)+'</option>').join('')
+    + '</select><div id="vocabList"></div><div class="center"><button class="btn ghost" id="vocabMore">'+t('show_more')+'</button></div>';
+  document.getElementById('vocabSearch').addEventListener('input', debounce(e=>{ vocabQuery = e.target.value; vocabShown = 100; drawVocab(); }, 250));
+  document.getElementById('vocabFilter').addEventListener('change', e=>{ vocabLesson = e.target.value; vocabShown = 100; drawVocab(); });
+  document.getElementById('vocabMore').addEventListener('click', ()=>{ vocabShown += 100; drawVocab(); });
+  drawVocab();
+  show('vocab');
+}
+function drawVocab(){
+  const list = document.getElementById('vocabList');
+  if(!list) return;
+  const q = vocabQuery.trim().toLowerCase();
+  let all = [];
+  for(const s of LESSONS.sections){
+    if(vocabLesson!=='all' && String(s.id)!==vocabLesson) continue;
+    for(const w of s.words) all.push({w, sec:s});
+  }
+  if(q) all = all.filter(({w})=> (w.tifinagh||'').includes(vocabQuery.trim()) || (w.latin||'').toLowerCase().includes(q) || (w.arabic||'').includes(vocabQuery.trim()) || (w.french||'').toLowerCase().includes(q));
+  const shown = all.slice(0, vocabShown);
+  list.innerHTML = shown.length ? shown.map(({w, sec})=>wordCardHTML(w, sec.id)).join('') : '<p class="muted center">'+t('no_results')+'</p>';
+  const more = document.getElementById('vocabMore');
+  if(more) more.style.display = all.length > vocabShown ? '' : 'none';
+}
+window.openWordLesson = function(wordId){
+  const f = findWord(wordId);
+  if(f){ lessonTab='words'; renderLesson(f.sec.id); show('lesson'); }
+};
+
+/* ============ Grammar ============ */
+async function renderGrammar(){
+  const el = document.getElementById('view-grammar');
+  el.innerHTML = '<h2 class="sec">'+t('grammar')+' — 24</h2><p class="muted">'+t('loading')+'</p>';
+  show('grammar');
+  const G = await loadGrammar();
+  el.innerHTML = '<h2 class="sec">'+t('grammar')+' — 24</h2>' + G.rules.map((r,i)=>{
+    const expl = lang==='fr' ? r.explanation_fr : lang==='en' ? r.explanation_en : r.explanation_ar;
+    const title = lang==='fr' ? r.title_fr : lang==='en' ? r.title_en : r.title_ar;
+    const cat = lang==='fr' ? r.category_fr : lang==='en' ? r.category_en : r.category_ar;
+    return '<div class="card"><h3 style="font-size:16px;margin-bottom:4px">'+(i+1)+'. '+esc(title)+'</h3>'
+      + '<div class="muted" style="margin-bottom:8px">'+esc(cat)+'</div>'
+      + '<p style="line-height:1.8;font-size:14px">'+esc(expl)+'</p>'
+      + r.examples.map(ex=>'<div class="entry"><div class="et">'+esc(ex.tifinagh)+' <span class="el">'+esc(ex.latin||'')+'</span></div><div>'+esc(ex.arabic||'')+(ex.french?' • '+esc(ex.french):'')+'</div>'+(ex.note_ar?'<div class="muted">'+esc(ex.note_ar)+'</div>':'')+'</div>').join('')
+      + '</div>';
+  }).join('');
+}
+
+/* ============ Conversation ============ */
+function renderChat(){
+  const el = document.getElementById('view-chat');
+  el.innerHTML = '<h2 class="sec">'+t('chat')+'</h2>'
+    + '<div class="chat-log" id="chatLog"><div class="msg bot">ⴰⵣⵓⵍ — '+esc('أهلاً! اكتب كلمة أو سؤالاً، وسأجيبك من المعجم.')+'</div></div>'
+    + '<div class="chat-row"><input id="chatInput" placeholder="'+t('ask')+'"><button class="btn" id="chatSend">'+t('send')+'</button></div>';
+  show('chat');
+  const send = async ()=>{
+    const inp = document.getElementById('chatInput');
+    const q = inp.value.trim(); if(!q) return;
+    const log = document.getElementById('chatLog');
+    log.innerHTML += '<div class="msg me">'+esc(q)+'</div>';
+    inp.value = '';
+    log.innerHTML += '<div class="msg bot">'+t('loading')+'</div>';
+    const reply = await answerFromDict(q);
+    log.lastElementChild.outerHTML = '<div class="msg bot">'+reply+'</div>';
+    log.scrollTop = log.scrollHeight;
+  };
+  document.getElementById('chatSend').addEventListener('click', send);
+  document.getElementById('chatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') send(); });
+}
+async function answerFromDict(q){
+  await loadDict();
+  const ql = q.toLowerCase().trim();
+  // 1) greeting lesson: if the question matches a greeting word, answer with a phrase from that lesson
+  const greet = LESSONS.sections.find(s=>s.title_ar==='التحية');
+  if(greet){
+    const hit = greet.words.find(w=> (w.arabic||'').includes(q) || (w.latin||'').toLowerCase()===ql || (w.tifinagh||'')===q);
+    if(hit) return '<b>'+esc(hit.tifinagh)+'</b> ('+esc(hit.latin||'')+') — '+esc(hit.arabic||'');
+  }
+  // 2) exact dictionary match
+  const exact = DICT_IDX.find(e=> e.l===ql || e.t===q || e.a===q || e.f===ql);
+  if(exact) return dictEntryHTML(exact);
+  // 3) substring matches, top 5
+  const hits = DICT_IDX.filter(e=> e.l.includes(ql) || e.t.includes(q) || e.a.includes(q) || e.f.includes(ql)).slice(0,5);
+  if(hits.length) return hits.map(dictEntryHTML).join('');
+  return t('not_in_dict');
+}
+function dictEntryHTML(e){
+  return '<div class="entry"><div class="et">'+esc(e.t)+'</div><div class="el">'+esc(e.l)+'</div>'
+    + (e.g?'<div class="eg">'+esc(e.g)+'</div>':'')
+    + '<div>'+esc(e.a||'')+(e.f?' • '+esc(e.f):'')+'</div></div>';
+}
+
+/* ============ Tests ============ */
+function renderTests(){
+  const el = document.getElementById('view-tests');
+  el.innerHTML = '<h2 class="sec">'+t('tests')+'</h2>'
+    + '<div class="card"><h3 style="margin-bottom:10px">'+t('mixed')+'</h3><button class="btn" style="width:100%" onclick="startMixedQuiz()">'+t('tests')+' (10)</button><div id="mixedBox" class="mt"></div></div>'
+    + '<div class="card"><h3 style="margin-bottom:10px">'+t('per_lesson')+'</h3>'
+    + '<select class="field" id="testLessonSel">'+LESSONS.sections.map(s=>'<option value="'+s.id+'">'+esc(s.title_ar)+'</option>').join('')+'</select>'
+    + '<button class="btn" style="width:100%" onclick="startLessonQuiz()">'+t('quiz')+'</button><div id="lessonQuizBox" class="mt"></div></div>';
+  show('tests');
+}
+window.startMixedQuiz = function(){
+  const all = LESSONS.sections.flatMap(s=>s.words);
+  startQuiz(all, document.getElementById('mixedBox'));
+};
+window.startLessonQuiz = function(){
+  const id = +document.getElementById('testLessonSel').value;
+  const sec = LESSONS.sections.find(s=>s.id===id);
+  startQuiz(sec.words, document.getElementById('lessonQuizBox'));
+};
+
+/* ============ Translation ============ */
+function renderTranslate(){
+  const el = document.getElementById('view-translate');
+  el.innerHTML = '<h2 class="sec">'+t('translate')+'</h2>'
+    + '<div class="card"><label class="muted">'+t('dir')+'</label>'
+    + '<select class="field" id="trDir">'
+    + '<option value="am-ar">ⵜⴰⵎⴰⵣⵉⵖⵜ → العربية</option>'
+    + '<option value="am-fr">ⵜⴰⵎⴰⵣⵉⵖⵜ → Français</option>'
+    + '<option value="am-en">ⵜⴰⵎⴰⵣⵉⵖⵜ → English</option>'
+    + '<option value="ar-am">العربية → ⵜⴰⵎⴰⵣⵉⵖⵜ</option>'
+    + '<option value="fr-am">Français → ⵜⴰⵎⴰⵣⵉⵖⵜ</option>'
+    + '<option value="en-am">English → ⵜⴰⵎⴰⵣⵉⵖⵜ</option>'
+    + '</select>'
+    + '<input class="field" id="trInput" placeholder="'+t('type_word')+'">'
+    + '<button class="btn" style="width:100%" id="trBtn">'+t('translate_btn')+'</button>'
+    + '<div id="trOut" class="mt"></div>'
+    + '<p class="muted mt">'+t('en_note')+' '+t('word_by_word')+'</p></div>';
+  show('translate');
+  const go = async ()=>{
+    const dir = document.getElementById('trDir').value;
+    const text = document.getElementById('trInput').value.trim();
+    const out = document.getElementById('trOut');
+    if(!text){ out.innerHTML=''; return; }
+    out.innerHTML = '<p class="muted">'+t('loading')+'</p>';
+    const res = await translateText(text, dir);
+    out.innerHTML = res;
+  };
+  document.getElementById('trBtn').addEventListener('click', go);
+  document.getElementById('trInput').addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+}
+async function translateText(text, dir){
+  await loadDict();
+  const tokens = text.split(/\s+/);
+  const englishOnly = (dir==='am-en' || dir==='en-am');
+  // lesson-word index for English
+  let lessonIdx = null;
+  if(englishOnly){
+    lessonIdx = [];
+    for(const s of LESSONS.sections) for(const w of s.words) lessonIdx.push(w);
+  }
+  const parts = tokens.map(tok=>{
+    const tl = tok.toLowerCase();
+    let found = null, out = null;
+    if(dir.startsWith('am-')){
+      const target = dir.slice(3);
+      if(target==='en'){
+        const w = lessonIdx.find(x=> x.latin && x.latin.toLowerCase()===tl || x.tifinagh===tok);
+        if(w) out = w.english || w.arabic;
+      } else {
+        const e = DICT_IDX.find(x=> x.l===tl || x.t===tok);
+        if(e) out = target==='ar' ? e.a : e.f;
+      }
+    } else {
+      const target = dir.slice(0,2);
+      if(target==='en'){
+        const w = lessonIdx.find(x=> (x.english||'').toLowerCase()===tl || (x.arabic||'')===tok);
+        if(w) out = w.tifinagh + ' (' + (w.latin||'') + ')';
+      } else if(target==='ar'){
+        const e = DICT_IDX.find(x=> x.a===tok);
+        if(e) out = e.t + ' (' + e.l + ')';
+      } else {
+        const e = DICT_IDX.find(x=> x.f.toLowerCase()===tl);
+        if(e) out = e.t + ' (' + e.l + ')';
+      }
+    }
+    if(out) return '<b>'+esc(out)+'</b>';
+    return '<span style="color:#dc2626">'+esc(tok)+'؟</span>';
+  });
+  return '<div class="entry" style="line-height:2">'+parts.join(' ')+'</div>';
+}
+
+/* ============ Dictionary ============ */
+let dictQuery = '', dictShown = 50;
+function renderDict(){
+  const el = document.getElementById('view-dict');
+  const greet = LESSONS.sections.find(s=>s.title_ar==='التحية');
+  const sugg = greet ? greet.words.slice(0,8) : [];
+  el.innerHTML = '<h2 class="sec">'+t('dictionary')+' — 18,370</h2>'
+    + '<p class="muted" style="margin-bottom:10px">'+t('dict_note')+'</p>'
+    + '<input class="search-box" id="dictSearch" placeholder="'+t('search')+'" value="'+esc(dictQuery)+'">'
+    + '<div id="dictResults"></div>'
+    + '<div class="center"><button class="btn ghost hidden" id="dictMore">'+t('show_more')+'</button></div>'
+    + '<h3 class="sec mt">'+t('suggested')+'</h3><div class="sugg">'
+    + sugg.map(w=>'<button onclick="dictSuggest(\''+esc(w.tifinagh)+'\')">'+esc(w.tifinagh)+' — '+esc(w.arabic||'')+'</button>').join('')
+    + '</div>';
+  show('dict');
+  document.getElementById('dictSearch').addEventListener('input', debounce(e=>{ dictQuery = e.target.value; dictShown = 50; drawDict(); }, 250));
+  document.getElementById('dictMore').addEventListener('click', ()=>{ dictShown += 50; drawDict(); });
+  drawDict();
+}
+window.dictSuggest = function(tf){
+  const inp = document.getElementById('dictSearch');
+  if(inp){ inp.value = tf; dictQuery = tf; dictShown = 50; drawDict(); }
+};
+async function drawDict(){
+  const box = document.getElementById('dictResults');
+  const more = document.getElementById('dictMore');
+  if(!box) return;
+  const q = dictQuery.trim();
+  if(!q){ box.innerHTML=''; if(more) more.classList.add('hidden'); return; }
+  box.innerHTML = '<p class="muted">'+t('loading')+'</p>';
+  await loadDict();
+  const ql = q.toLowerCase();
+  const hits = DICT_IDX.filter(e=> e.l.includes(ql) || e.t.includes(q) || e.a.includes(q) || e.f.includes(ql));
+  const shown = hits.slice(0, dictShown);
+  box.innerHTML = '<p class="muted" style="margin-bottom:8px">'+hits.length+' '+t('results')+'</p>'
+    + (shown.length ? shown.map(dictEntryHTML).join('') : '<p class="muted center">'+t('not_in_dict')+'</p>');
+  if(more) more.classList.toggle('hidden', hits.length <= dictShown);
+}
+
+/* ============ Favorites ============ */
+function renderFav(){
+  const el = document.getElementById('view-fav');
+  const items = [];
+  for(const s of LESSONS.sections) for(const w of s.words) if(favs.has(w.id)) items.push({w, sec:s});
+  el.innerHTML = '<h2 class="sec">'+t('fav')+' ('+items.length+')</h2>'
+    + (items.length ? items.map(({w,sec})=>wordCardHTML(w, sec.id)).join('') : '<p class="muted center">'+t('no_fav')+'</p>');
+  show('fav');
+}
+
+/* ============ Profile ============ */
+function renderProfile(){
+  const el = document.getElementById('view-profile');
+  const user = store.get('user', {});
+  const theme = document.documentElement.dataset.theme;
+  el.innerHTML = '<h2 class="sec">'+t('profile')+'</h2>'
+    + '<div class="card"><h3 style="margin-bottom:10px">'+t('your_name')+'</h3>'
+    + '<input class="field" id="profName" value="'+esc(user.name||'')+'" placeholder="'+t('your_name')+'">'
+    + '<button class="btn" onclick="saveProfName()">'+t('save')+'</button></div>'
+    + '<div class="card"><h3 style="margin-bottom:10px">'+t('language')+'</h3><div class="lang-row">'
+    + '<button class="lang-btn '+(lang==='ar'?'active':'')+'" onclick="setLang(\'ar\')">العربية</button>'
+    + '<button class="lang-btn '+(lang==='fr'?'active':'')+'" onclick="setLang(\'fr\')">Français</button>'
+    + '<button class="lang-btn '+(lang==='en'?'active':'')+'" onclick="setLang(\'en\')">English</button>'
+    + '</div></div>'
+    + '<div class="card"><h3 style="margin-bottom:10px">'+t('appearance')+'</h3><div class="lang-row">'
+    + '<button class="lang-btn '+(theme==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('light')+'</button>'
+    + '<button class="lang-btn '+(theme==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('dark')+'</button>'
+    + '</div></div>'
+    + '<div class="card"><h3 style="margin-bottom:8px">'+t('about_app')+'</h3><p style="line-height:1.8;font-size:14px">'+t('about_text')+'</p>'
+    + '<p class="mt" style="font-weight:700">'+t('dev_by')+'</p>'
+    + '<a href="https://www.facebook.com/profile.php?id=100089320710800" target="_blank" rel="noopener"><button class="btn mt" style="width:100%">'+t('follow_fb')+'</button></a></div>';
+  show('profile');
+}
+window.saveProfName = function(){
+  const v = document.getElementById('profName').value.trim();
+  const user = store.get('user', {}); user.name = v; store.set('user', user);
+  renderProfile();
+};
+window.setLang = function(l){
+  lang = l; localStorage.setItem('tinml_lang', l);
+  applyI18n(); refreshCurrent(); renderProfile();
+};
+window.setTheme = function(th){
+  document.documentElement.dataset.theme = th; store.set('theme', th);
+  renderProfile();
+};
+
+/* ============ Onboarding ============ */
+function showOnboarding(){
+  const ov = document.getElementById('onboarding');
+  ov.classList.remove('hidden');
+  let step = 0; // 0 sign-in, 1..3 tour
+  let obLang = lang, obName = '';
+  const tours = [
+    {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', k1:'tour1t', k2:'tour1'},
+    {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>', k1:'tour2t', k2:'tour2'},
+    {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="#fff"/><path d="M2 2l20 20"/></svg>', k1:'tour3t', k2:'tour3'}
+  ];
+  function draw(){
+    if(step===0){
+      ov.innerHTML = '<div class="onb"><div class="big">ⵜⵉⵏⵎⵍ</div><h1>'+t('signin_title')+'</h1><p>'+t('signin_sub')+'</p>'
+        + '<input id="obName" placeholder="'+t('your_name')+'" value="'+esc(obName)+'">'
+        + '<div class="lang-row"><button class="lang-btn '+(obLang==='ar'?'active':'')+'" data-l="ar">العربية</button>'
+        + '<button class="lang-btn '+(obLang==='fr'?'active':'')+'" data-l="fr">Français</button>'
+        + '<button class="lang-btn '+(obLang==='en'?'active':'')+'" data-l="en">English</button></div>'
+        + '<button class="btn mt" id="obNext">'+t('next')+'</button></div>';
+      ov.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click', ()=>{ obLang=b.dataset.l; lang=obLang; localStorage.setItem('tinml_lang', obLang); applyI18n(); draw(); }));
+      document.getElementById('obNext').addEventListener('click', ()=>{
+        obName = document.getElementById('obName').value.trim();
+        store.set('user', {name: obName, lang: obLang});
+        step = 1; draw();
+      });
+    } else {
+      const tr = tours[step-1];
+      ov.innerHTML = '<div class="onb"><div class="big">'+tr.icon+'</div><h1>'+t(tr.k1)+'</h1><p>'+t(tr.k2)+'</p>'
+        + '<div class="dots">'+tours.map((_,i)=>'<span class="dot '+(i===step-1?'on':'')+'"></span>').join('')+'</div>'
+        + '<button class="btn" id="obNext">'+(step===3 ? t('start') : t('next'))+'</button>'
+        + '<br><button class="skip" id="obSkip">'+t('skip')+'</button></div>';
+      const finish = ()=>{ store.set('onboarded', true); ov.classList.add('hidden'); renderHome(); };
+      document.getElementById('obNext').addEventListener('click', ()=>{ if(step===3) finish(); else { step++; draw(); } });
+      document.getElementById('obSkip').addEventListener('click', finish);
+    }
+  }
+  draw();
+}
+
+/* ============ Init ============ */
+(async function init(){
+  const savedTheme = store.get('theme', 'light');
+  document.documentElement.dataset.theme = savedTheme;
+  applyI18n();
+  await loadLessons();
+  await loadPhotos();
+  if(!store.get('onboarded', false)){
+    showOnboarding();
+  } else {
+    renderHome();
+  }
+})();
 </script>
 </body>
 </html>
